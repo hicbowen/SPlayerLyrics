@@ -3,6 +3,7 @@
     "name": "SPlayerLyrics",
     "description": "Display SPlayer lyrics in DankMaterialShell's bar",
     "version": "1.0.0",
+    "requires_dms": ">=2.0.0",
     "author": "cbowen",
     "type": "widget",
     "capabilities": ["dankbar-widget"],

@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -511,7 +512,7 @@ PluginComponent {
                     color: root.connected ? Theme.primary : Theme.surfaceVariantText
                 }
 
-                DankIcon {
+                DIcon {
                     name: root.connected ? "lyrics" : "music_off"
                     size: root.compactIconSize
                     color: "#ffffff"
@@ -613,7 +614,7 @@ PluginComponent {
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: root.compactIconYOffset
 
-                    DankIcon {
+                    DIcon {
                         name: root.connected ? "lyrics" : "music_off"
                         size: root.compactIconSize
                         color: "#ffffff"
@@ -736,7 +737,7 @@ PluginComponent {
                                 spacing: Theme.spacingS
                                 width: parent.width
 
-                                DankIcon {
+                                DIcon {
                                     name: root.activePlayer && root.activePlayer.playbackState === MprisPlaybackState.Playing ? "play_circle" : "pause_circle"
                                     size: 20
                                     color: root.activePlayer ? Theme.primary : Theme.surfaceVariantText
@@ -772,7 +773,7 @@ PluginComponent {
                                 Row {
                                     spacing: Theme.spacingXS
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "person"
                                         size: 14
                                         color: Theme.surfaceVariantText
@@ -793,7 +794,7 @@ PluginComponent {
                                     spacing: Theme.spacingXS
                                     visible: root.currentAlbum !== ""
 
-                                    DankIcon {
+                                    DIcon {
                                         name: "album"
                                         size: 14
                                         color: Theme.surfaceVariantText
@@ -816,7 +817,7 @@ PluginComponent {
                                 spacing: 4
                                 visible: root.activePlayer && root.currentDuration > 0
 
-                                DankSeekbar {
+                                DSeekbar {
                                     id: progressSeekbar
 
                                     width: parent.width
@@ -884,15 +885,15 @@ PluginComponent {
                             visible: root.activePlayer
                             anchors.verticalCenter: parent.verticalCenter
 
-                            DankAlbumArt {
+                            MediaArtwork {
                                 id: coverArt
 
                                 width: 80
                                 height: 80
                                 visible: root.activePlayer && (root.activePlayer.trackArtUrl || "") !== ""
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                activePlayer: root.activePlayer
-                                showAnimation: true
+                                cornerRadius: width / 2
+                                artUrl: root.activePlayer ? root.activePlayer.trackArtUrl || "" : ""
                             }
 
                             Item {
@@ -907,7 +908,7 @@ PluginComponent {
                                     color: Theme.withAlpha(Theme.primary, 0.10)
                                 }
 
-                                DankIcon {
+                                DIcon {
                                     name: "music_note"
                                     size: 30
                                     color: Theme.primary
@@ -940,7 +941,7 @@ PluginComponent {
                             opacity: root.connected ? 1 : 0.45
                             anchors.verticalCenter: parent.verticalCenter
 
-                            DankIcon {
+                            DIcon {
                                 name: "skip_previous"
                                 size: 22
                                 color: Theme.primary
@@ -966,7 +967,7 @@ PluginComponent {
                             opacity: root.connected ? 1 : 0.45
                             anchors.verticalCenter: parent.verticalCenter
 
-                            DankIcon {
+                            DIcon {
                                 name: root.isPlaying ? "pause" : "play_arrow"
                                 size: 26
                                 color: "#ffffff"
@@ -989,7 +990,7 @@ PluginComponent {
                             opacity: root.connected ? 1 : 0.45
                             anchors.verticalCenter: parent.verticalCenter
 
-                            DankIcon {
+                            DIcon {
                                 name: "skip_next"
                                 size: 22
                                 color: Theme.primary
@@ -1027,7 +1028,7 @@ PluginComponent {
                             width: parent.width
                             spacing: Theme.spacingS
 
-                            DankIcon {
+                            DIcon {
                                 name: "lyrics"
                                 size: 18
                                 color: root.connected ? Theme.primary : Theme.surfaceVariantText
@@ -1134,7 +1135,7 @@ PluginComponent {
                             width: parent.width
                             spacing: Theme.spacingS
 
-                            DankIcon {
+                            DIcon {
                                 name: root.connected ? "wifi" : "wifi_off"
                                 size: 18
                                 color: root.connected ? Theme.primary : Theme.surfaceVariantText
